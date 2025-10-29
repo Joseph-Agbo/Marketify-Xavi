@@ -16,13 +16,15 @@ export const ShopProvider = ({children})=>{
         const res = await fetch("http://localhost:3000/marketify")
         const data = await res.json()
 
-        setProducts(data)        
+        setProducts(data) 
+        
     }
 
+    const topSelling = products.filter((product) => product.topSelling == true)
     
 
 
-    return <ShopContext.Provider value={products}>
+    return <ShopContext.Provider value={{products, topSelling}}>
         {children}
     </ShopContext.Provider>
 }
